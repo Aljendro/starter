@@ -20,27 +20,16 @@ vim.keymap.set(
 vim.keymap.del({ "n", "s" }, "<esc>")
 map("n", "<esc>", "<esc>:noh<cr>", { silent = true })
 
+------------------------------------------------------------------------------------------------------------------------
+-- Scrolling
+------------------------------------------------------------------------------------------------------------------------
+
 -- Faster shifting
 map("n", "<Left>", "zH", { desc = "Shift Left", silent = true })
 map("n", "<Right>", "zL", { desc = "Shift Right", silent = true })
 
--- Smooth Scroll
-map({ "n", "x" }, "<C-k>", function()
-  local neoscroll = require("neoscroll")
-  neoscroll.ctrl_u({ duration = 200 })
-end, { silent = true })
-map({ "n", "x" }, "<C-j>", function()
-  local neoscroll = require("neoscroll")
-  neoscroll.ctrl_d({ duration = 200 })
-end, { silent = true })
-map({ "n", "x" }, "<Up>", function()
-  local neoscroll = require("neoscroll")
-  neoscroll.scroll(-0.1, { move_cursor = false, duration = 50 })
-end, { silent = true })
-map({ "n", "x" }, "<Down>", function()
-  local neoscroll = require("neoscroll")
-  neoscroll.scroll(0.1, { move_cursor = false, duration = 50 })
-end, { silent = true })
+map({ "n", "x" }, "<C-k>", "<C-u>", { silent = true })
+map({ "n", "x" }, "<C-j>", "<C-d>", { silent = true })
 
 ------------------------------------------------------------------------------------------------------------------------
 -- Abbreviations

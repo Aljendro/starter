@@ -3,8 +3,6 @@
 -- Maintainer: Alejandro Alvarado <alejandro.alvarado0650144@gmail.com>
 --
 
-local c = require("config.common")
-
 function Put(...)
   local objects = {}
   for i = 1, select("#", ...) do
@@ -226,67 +224,4 @@ function ToggleListItem(character)
       replacement
     )
   end
-end
-
-local toggled = false
-function ToggleSmoothScroll()
-  pcall(vim.api.nvim_del_keymap, "n", "<C-k>")
-  pcall(vim.api.nvim_del_keymap, "n", "<C-j>")
-  pcall(vim.api.nvim_del_keymap, "n", "<Up>")
-  pcall(vim.api.nvim_del_keymap, "n", "<Down>")
-  pcall(vim.api.nvim_del_keymap, "n", "<PageDown>")
-  pcall(vim.api.nvim_del_keymap, "n", "<PageUp>")
-
-  pcall(vim.api.nvim_del_keymap, "x", "<C-k>")
-  pcall(vim.api.nvim_del_keymap, "x", "<C-j>")
-  pcall(vim.api.nvim_del_keymap, "x", "<Up>")
-  pcall(vim.api.nvim_del_keymap, "x", "<Down>")
-  pcall(vim.api.nvim_del_keymap, "x", "<PageDown>")
-  pcall(vim.api.nvim_del_keymap, "x", "<PageUp>")
-
-  -- Scrolling (ref: smooth_scrolling)
-  if toggled then
-    -- Reset the keybindings with the base ones
-    c.kmap("n", "<C-k>", "<C-u>")
-    c.kmap("n", "<C-j>", "<C-d>")
-    c.kmap("n", "<PageUp>", "<C-b>")
-    c.kmap("n", "<PageDown>", "<C-f>")
-    c.kmap("n", "<Up>", "5<C-y>")
-    c.kmap("n", "<Down>", "5<C-e>")
-
-    c.kmap("x", "<C-k>", "<C-u>")
-    c.kmap("x", "<C-j>", "<C-d>")
-    c.kmap("x", "<PageUp>", "<C-b>")
-    c.kmap("x", "<PageDown>", "<C-f>")
-    c.kmap("x", "<Up>", "5<C-y>")
-    c.kmap("x", "<Down>", "5<C-e>")
-  else
-    local neoscroll = require("neoscroll")
-    local keymap = {
-      ["<C-k>"] = function()
-        neoscroll.ctrl_u({ duration = 200 })
-      end,
-      ["<C-j>"] = function()
-        neoscroll.ctrl_d({ duration = 200 })
-      end,
-      ["<PageUp>"] = function()
-        neoscroll.ctrl_b({ duration = 250 })
-      end,
-      ["<PageDown>"] = function()
-        neoscroll.ctrl_f({ duration = 250 })
-      end,
-      ["<Up>"] = function()
-        neoscroll.scroll(-0.2, { move_cursor = false, duration = 100 })
-      end,
-      ["<Down>"] = function()
-        neoscroll.scroll(0.2, { move_cursor = false, duration = 100 })
-      end,
-    }
-    local modes = { "n", "v", "x" }
-    for key, func in pairs(keymap) do
-      vim.keymap.set(modes, key, func)
-    end
-  end
-
-  toggled = not toggled
 end
