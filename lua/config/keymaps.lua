@@ -4,6 +4,22 @@
 
 local map = vim.keymap.set
 
+-- unset lazy keybindings
+vim.keymap.del("n", "<c-h>")
+vim.keymap.del("n", "<c-j>")
+vim.keymap.del("n", "<c-k>")
+vim.keymap.del("n", "<c-l>")
+vim.keymap.set(
+  "n",
+  "<C-l>",
+  "<Cmd>nohlsearch<Bar>diffupdate"
+    .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+    .. "<Bar>normal! <C-L><CR>",
+  { desc = "Redraw / Clear Search / Clear Multicursors" }
+)
+vim.keymap.del({ "n", "s" }, "<esc>")
+map("n", "<esc>", "<esc>:noh<cr>", { silent = true })
+
 -- Faster shifting
 map("n", "<Left>", "zH", { desc = "Shift Left", silent = true })
 map("n", "<Right>", "zL", { desc = "Shift Right", silent = true })
@@ -136,8 +152,8 @@ map("n", "<leader>tc", ":tabclose<cr>", { desc = "Close Tab", silent = true })
 ------------------------------------------------------------------------------------------------------------------------
 
 -- Visual mode pressing * or # searches for the current selection
-map("x", "*", ":call v:lua.GetSelectedText()<cr>/<C-R>=@/<cr><cr>N", { silent = true })
-map("x", "#", ":call v:lua.GetSelectedText()<cr>?<C-R>=@/<cr><cr>N", { silent = true })
+map({ "x", "v" }, "*", ":call v:lua.GetSelectedText()<cr>/<C-R>=@/<cr><cr>N", { silent = true })
+map({ "x", "v" }, "#", ":call v:lua.GetSelectedText()<cr>?<C-R>=@/<cr><cr>N", { silent = true })
 
 -- Maintain position when you hit * or #
 map("n", "*", ":keepjumps normal! *N<cr>", { silent = true })
@@ -155,3 +171,13 @@ map("n", "N", "Nzzzv", { silent = true })
 
 -- Fold everything except fold under cursor
 map("n", "zu", "zMzvzczOzt", { desc = "Fold Other", silent = true })
+
+------------------------------------------------------------------------------------------------------------------------
+-- Multicursors
+------------------------------------------------------------------------------------------------------------------------
+
+map("n", "QQ", "q=", { desc = "Multi cursor toggle follow mode", silent = true, remap = false })
+map("n", "<C-n>", "Qn", { desc = "Multi cursor add Next", silent = true, remap = false })
+map("n", "QA", function()
+  return ":g/" .. vim.fn.getreg("/") .. "/norm! nQ<cr>"
+end, { expr = true, desc = "Multi cursor add all", remap = false })
