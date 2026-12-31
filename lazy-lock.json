@@ -70,6 +70,5 @@
   "vim-dadbod": { "branch": "master", "commit": "6d1d41da4873a445c5605f2005ad2c68c99d8770" },
   "vim-dadbod-completion": { "branch": "master", "commit": "8c65c6b02e8434e5360fc78097e489c05e899697" },
   "vim-dadbod-ui": { "branch": "master", "commit": "50d138979ff58fc5c4a7ab756292e43f819ab4eb" },
-  "vim-visual-multi": { "branch": "master", "commit": "d8e526ddda854aae182f6c8a0bb99a5658ec2e12" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
 }

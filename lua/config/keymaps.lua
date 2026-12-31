@@ -176,9 +176,11 @@ map("n", "zu", "zMzvzczOzt", { desc = "Fold Other", silent = true })
 -- Multicursors
 ------------------------------------------------------------------------------------------------------------------------
 
--- TODO: -- Align Multicursors
 map("n", "QQ", "q=", { desc = "Multi cursor toggle follow mode", silent = true, remap = false })
 map("n", "<C-n>", "Qn", { desc = "Multi cursor add Next", silent = true, remap = false })
 map("n", "QA", function()
   return ":g/" .. vim.fn.getreg("/") .. "/norm! nQ<cr>"
 end, { expr = true, desc = "Multi cursor add all", remap = false })
+map("n", "Qa", function()
+  MultiCursorAlign()
+end, { desc = "Multi cursor align", silent = true, remap = false })

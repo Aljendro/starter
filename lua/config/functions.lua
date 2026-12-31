@@ -2,7 +2,6 @@
 --
 -- Maintainer: Alejandro Alvarado <alejandro.alvarado0650144@gmail.com>
 --
--- Pretty print
 
 local c = require("config.common")
 
@@ -65,6 +64,48 @@ function LoadSession(session_name)
     vim.cmd([[source ]] .. filename)
   else
     print("No Session loaded.")
+  end
+end
+
+function MultiCursorAlign()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+
+  -- set cursor at current cursor position
+  local curr_row, curr_col = unpack(vim.api.nvim_win_get_cursor(0))
+  vim.api.nvim_buf_set_extmark(0, ns, curr_row - 1, curr_col)
+
+  local cursors = vim.api.nvim_buf_get_extmarks(0, ns, 0, -1)
+
+  local rightmost_cursors = {}
+  local largest_col = 0
+  for _, cursor_metadata in ipairs(cursors) do
+    local id = cursor_metadata[1]
+    local row = cursor_metadata[2]
+    local col = cursor_metadata[3]
+
+    if col > largest_col then
+      largest_col = col
+    end
+
+    if rightmost_cursors[row] ~= nil then
+      if col > rightmost_cursors[row][3] then
+        rightmost_cursors[row] = { id, row, col }
+      end
+    else
+      rightmost_cursors[row] = { id, row, col }
+    end
+  end
+
+  for _, cursor_metadata in pairs(rightmost_cursors) do
+    local id = cursor_metadata[1]
+    local row = cursor_metadata[2]
+    local col = cursor_metadata[3]
+
+    if col < largest_col then
+      local extension_amount = largest_col - col
+      vim.api.nvim_buf_set_text(0, row, col, row, col, string.rep(" ", extension_amount))
+      vim.api.nvim_buf_set_extmark(0, ns, row, col + extension_amount, { id = id })
+    end
   end
 end
 
