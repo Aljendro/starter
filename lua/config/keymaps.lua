@@ -176,6 +176,7 @@ map("n", "zu", "zMzvzczOzt", { desc = "Fold Other", silent = true })
 -- Multicursors
 ------------------------------------------------------------------------------------------------------------------------
 
+-- TODO: -- Align Multicursors
 map("n", "QQ", "q=", { desc = "Multi cursor toggle follow mode", silent = true, remap = false })
 map("n", "<C-n>", "Qn", { desc = "Multi cursor add Next", silent = true, remap = false })
 map("n", "QA", function()
