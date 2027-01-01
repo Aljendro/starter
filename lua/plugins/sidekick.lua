@@ -4,6 +4,11 @@ return {
     nes = {
       enabled = false,
     },
+    copilot = {
+      status = {
+        enabled = false,
+      },
+    },
     cli = {
       mux = {
         enabled = true,
